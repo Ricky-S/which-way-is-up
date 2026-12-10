@@ -1,0 +1,11 @@
+# Machine-specific paths. With config/env.sh, the only files to edit on another machine.
+datasets: /path/to/datasets            # holds DTU/scan<k>/, ETH3D_hires/<scene>/, TNT/<scene>/ (layout: rotbench/data.py)
+repos:                                  # model code, cloned at the commits in README.md
+  vggt: /path/to/vggt
+  vggt_omega: /path/to/vggt-omega
+  pi3: /path/to/Pi3
+  da3: /path/to/Depth-Anything-3
+  mapanything: /path/to/map-anything
+  g3t: /path/to/g3t
+classifiers: /path/to/orientation_classifiers   # the two classifiers' weight files (README.md)
+out: /path/to/output                    # every result is written here

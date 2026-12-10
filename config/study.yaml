@@ -1,0 +1,23 @@
+# The study design: the 15 DTU scans and 6 Tanks and Temples scenes used by 2DGS, and all 13 ETH3D high-resolution
+# training scenes (9 here, 4 in own_rotated).
+scenes:
+  dtu: [scan24, scan37, scan40, scan55, scan63, scan65, scan69, scan83, scan97, scan105, scan106, scan110, scan114, scan118, scan122]
+  eth3d: [courtyard, electro, facade, kicker, meadow, office, pipes, terrace, terrains]
+  tnt: [Barn, Caterpillar, Courthouse, Ignatius, Meetingroom, Truck]
+own_rotated: [delivery_area, playground, relief, relief_2]   # ETH3D scenes with their own rotated photos: R0 on set 0, R-nat on sets 0-2
+own_sets: [0, 1, 2]
+# Settings: R0 every photo upright; R-min 3 of 12 photos rotated by 90 degrees (each clockwise or counter-clockwise); R-nat ETH3D's photos
+# as stored; R-all every photo rotated by the same quarter or half turn; R-rand every photo rotated by a random turn.
+# R-port (portrait first; only in the 'portrait' check): R-min's three photos first cropped to an upright portrait,
+# so that turned they are landscape frames with sideways content, as a stored portrait shot.
+settings: [R0, R-all, R-min, R-rand, R-nat]
+seeds: [1, 2]
+photos_per_set: 12
+models: [vggt, pi3, da3, mapany, omega]
+canvas_side: {vggt: 518, omega: 416, pi3: 504, da3: 504, mapany: 518}
+fixes: [clf_dio_tta, clf_co_tta, g3t]          # classifier A (+ 4-turn voting), classifier B (+ 4-turn voting), G3T's gravity head
+checks:
+  conf: {models: [vggt, pi3, da3, mapany, omega], settings: [R0]}          # each upright set turned as a whole by 0-3 quarter turns
+  fp32: {models: [vggt, pi3, mapany], settings: [R0, R-min, R-nat]}        # full precision, where the model's code allows it
+  shift: {models: [vggt, pi3, da3, mapany, omega], settings: [R0, R-min, R-nat], pixels: 1}   # every photo moved by one pixel on its canvas
+  portrait: {models: [vggt, pi3, da3, mapany, omega], settings: [R-port]}   # the portrait-first setting on the canvas (B0, B1)
